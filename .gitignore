@@ -1,0 +1,29 @@
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 日志
+log/
+*.log
+
+# 测试报告
+report/
+
+# Pytest
+.pytest_cache/
+
+# IDE
+.idea/
+
+# Claude
+.claude/
+
+# 系统文件
+.DS_Store
+Thumbs.db

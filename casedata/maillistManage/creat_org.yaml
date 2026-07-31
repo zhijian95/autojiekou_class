@@ -1,0 +1,70 @@
+# 创建部门的测试用例
+- title: 正常场景-常规中文部门名称
+  key_word: create_org
+  method: post
+  url: https://qyapi.weixin.qq.com/cgi-bin/department/create
+  json_data:
+    name: 研发部
+    parentid: 1
+  expect: 60008
+- title: 边界值-名称长度刚好64个字符
+  key_word: create_org
+  method: post
+  url: https://qyapi.weixin.qq.com/cgi-bin/department/create
+  json_data:
+    name: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    parentid: 1
+  expect: 60008
+- title: 异常场景-名称长度超出64个字符
+  key_word: create_org
+  method: post
+  url: https://qyapi.weixin.qq.com/cgi-bin/department/create
+  json_data:
+    name: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    parentid: 1
+  expect: 40058
+- title: 异常场景-名称包含非法字符星号
+  key_word: create_org
+  method: post
+  url: https://qyapi.weixin.qq.com/cgi-bin/department/create
+  json_data:
+    name: 部门*名称
+    parentid: 1
+  expect: 60009
+- title: 异常场景-parentid传入非整型字符串
+  key_word: create_org
+  method: post
+  url: https://qyapi.weixin.qq.com/cgi-bin/department/create
+  json_data:
+    name: 测试部门
+    parentid: abc
+  expect: 40058
+
+# 编辑部门的测试用例
+- title: 正常场景-编辑部门名称
+  key_word: update_org
+  method: post
+  url: https://qyapi.weixin.qq.com/cgi-bin/department/update
+  json_data:
+    id: 2
+    name: 研发中心
+    parentid: 1
+  expect: 0
+- title: 异常场景-编辑不存在的部门ID
+  key_word: update_org
+  method: post
+  url: https://qyapi.weixin.qq.com/cgi-bin/department/update
+  json_data:
+    id: 999999
+    name: 不存在的部门
+    parentid: 1
+  expect: 60123
+- title: 异常场景-编辑部门名称包含非法字符
+  key_word: update_org
+  method: post
+  url: https://qyapi.weixin.qq.com/cgi-bin/department/update
+  json_data:
+    id: 2
+    name: 部门<名称>
+    parentid: 1
+  expect: 60008
